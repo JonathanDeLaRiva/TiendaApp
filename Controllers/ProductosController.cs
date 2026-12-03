@@ -4,10 +4,15 @@ using TiendaApp.Data;
 using TiendaApp.Models;
 namespace TiendaApp.Controllers;
 
+// PRINCIPIO SOLID - Inversión de Dependencias (DIP):
+// El controlador no crea una instancia directa de ApplicationDbContext con 'new',
+// sino que la recibe inyectada por el constructor. Esto reduce el acoplamiento
+// y facilita las pruebas o el cambio de motor de base de datos en el futuro.
+
 public class ProductosController : Controller
 {
     private readonly ApplicationDbContext _context;
-    // INYECCIÓN DE DEPENDENCIAS (DIP de SOLID): No instanciamos el contexto, lo recibimos.
+
     public ProductosController(ApplicationDbContext context) => _context = context;
     // READ: Obtener lista (Usamos Async para escalabilidad)
     public async Task<IActionResult> Index()
@@ -31,5 +36,4 @@ public class ProductosController : Controller
         }
         return View(producto);
     }
-    // NOTA: Implementar Edit y Delete siguiendo la misma lógica Async.
 }
