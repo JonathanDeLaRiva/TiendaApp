@@ -1,0 +1,26 @@
+@model TiendaApp.Models.Producto
+
+@{
+    ViewData["Title"] = "Detalle del producto";
+}
+
+<h1>Detalle del producto</h1>
+
+<div class="card mt-3 mb-4">
+    <div class="card-header">
+        <h2 class="h5 mb-0">@Model.Nombre</h2>
+    </div>
+    <dl class="card-body row mb-0">
+        <dt class="col-sm-4">Precio</dt>
+        <dd class="col-sm-8">@Model.Precio.ToString("C")</dd>
+
+        <dt class="col-sm-4">Unidades en stock</dt>
+        <dd class="col-sm-8">@Model.Stock</dd>
+
+        <dt class="col-sm-4">Fecha de vencimiento</dt>
+        <dd class="col-sm-8">@Model.FechaVencimiento.ToString("dd/MM/yyyy")</dd>
+    </dl>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Volver a productos</a>
