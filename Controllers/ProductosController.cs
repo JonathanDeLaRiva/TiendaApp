@@ -5,14 +5,21 @@ using TiendaApp.Models;
 
 namespace TiendaApp.Controllers;
 
+// PRINCIPIO SOLID - Inversión de Dependencias (DIP):
+// El controlador no crea una instancia directa de ApplicationDbContext con 'new',
+// sino que la recibe inyectada por el constructor. Esto reduce el acoplamiento
+// y facilita las pruebas o el cambio de motor de base de datos en el futuro.
+
 public class ProductosController : Controller
 {
     private readonly ApplicationDbContext _context;
 
     public ProductosController(ApplicationDbContext context) => _context = context;
 
+    // READ: Obtener lista (Usamos Async para escalabilidad)
     public async Task<IActionResult> Index()
     {
+        // LINQ: AsNoTracking mejora rendimiento en solo lectura (Código Limpio)
         var productos = await _context.Productos
             .AsNoTracking()
             .OrderBy(producto => producto.Nombre)
@@ -20,6 +27,7 @@ public class ProductosController : Controller
         return View(productos);
     }
 
+    // READ: Obtener detalles
     public async Task<IActionResult> Details(int? id)
     {
         if (id is null)
@@ -34,8 +42,10 @@ public class ProductosController : Controller
         return producto is null ? NotFound() : View(producto);
     }
 
+    // CREATE: Vista
     public IActionResult Create() => View();
 
+    // CREATE: Proceso POST
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
@@ -52,6 +62,7 @@ public class ProductosController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // EDIT: Vista
     public async Task<IActionResult> Edit(int? id)
     {
         if (id is null)
@@ -62,7 +73,7 @@ public class ProductosController : Controller
         var producto = await _context.Productos.FindAsync(id);
         return producto is null ? NotFound() : View(producto);
     }
-
+    // EDIT: Proceso POST
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(
@@ -103,6 +114,7 @@ public class ProductosController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // DELETE: Vista
     public async Task<IActionResult> Delete(int? id)
     {
         if (id is null)
@@ -117,6 +129,7 @@ public class ProductosController : Controller
         return producto is null ? NotFound() : View(producto);
     }
 
+    // DELETE: Proceso POST
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
