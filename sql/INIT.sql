@@ -20,3 +20,7 @@ INSERT INTO "Productos" ("Nombre", "Precio", "Stock", "FechaVencimiento") VALUES
 
 -- 3. Verificar que los datos se insertaron correctamente
 SELECT * FROM "Productos";
+
+ALTER TABLE "Productos"
+ALTER COLUMN "FechaVencimiento" TYPE timestamp with time zone
+USING "FechaVencimiento" AT TIME ZONE 'America/La_Paz';
