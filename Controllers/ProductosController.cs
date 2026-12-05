@@ -150,4 +150,13 @@ public class ProductosController : Controller
 
     private static DateTime FechaVencimientoUtc(DateTime fecha) =>
         DateTime.SpecifyKind(fecha.Date, DateTimeKind.Utc);
+
+    // RUTA PERSONALIZADA: Ignora el patrón convencional para crear una URL amigable
+    [Route("promociones-del-mes/barrio-norte")]
+    public IActionResult OfertasEspeciales()
+    {
+        ViewData["Message"] = "Ofertas exclusivas para los vecinos del barrio.";
+        // Aquí filtraríamos con LINQ los productos con descuento
+        return View();
+    }
 }
